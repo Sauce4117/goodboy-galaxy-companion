@@ -8,6 +8,8 @@ A clean-room dual-screen companion pack (`goodboy-galaxy-companion-0.8.0.zip`) f
 - **Author:** `Sauce4117`
 - **Pack Format:** GBA Duo `formatVersion: 2` (`4 Hz` tick rate)
 
+![Goodboy Galaxy Companion Overview](overview/goodboy-galaxy-companion-overview.png)
+
 ## Features
 
 ### 1. Live ROM Decoding & Persistent Top HUD (Clean-Room)
