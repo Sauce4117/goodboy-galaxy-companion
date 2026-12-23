@@ -1,0 +1,1572 @@
+/*
+ * Goodboy Galaxy Companion — pawsOS Sci-Fi Terminal Theme (v0.6.0)
+ * Thinner/larger Jersey-first typography, borderless HUD icons, text-only nav,
+ * single-line Map telemetry, and high-readability Collect/Items/Tasks views.
+ */
+
+:root {
+  --bg: #081018;
+  --bg-deep: #060c12;
+  --panel: #0f1e2b;
+  --panel-hi: #162d3f;
+  --border: #254b63;
+  --border-hi: #48c9b0;
+  --phosphor: #5ff5d2;
+  --phosphor-dim: #2b8f7e;
+  --amber: #f7c95c;
+  --amber-dim: #9d782b;
+  --coral: #ff6b6b;
+  --text: #e6f7f4;
+  --muted: #7ea3b5;
+  --ink: #04080c;
+}
+
+@font-face { font-family: "Silkscreen"; src: url("assets/fonts/Silkscreen-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Silkscreen"; src: url("assets/fonts/Silkscreen-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; }
+.grow { flex: 1; }
+
+#screen {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg);
+  font-family: "Jersey";
+  font-size: 18px;
+  color: var(--text);
+}
+
+.waiting, .shell {
+  flex: 1;
+  min-height: 0;
+}
+
+.pages {
+  flex: 1;
+  min-height: 0;
+}
+
+.page {
+  flex: 1;
+  min-height: 0;
+  padding: 6px 8px;
+  gap: 6px;
+  background-color: var(--bg);
+}
+
+/* ---- Top Header: Location + Borderless Gear Icons + Borderless Gem Counter ---- */
+
+.topbar {
+  flex-shrink: 0;
+  height: 46px;
+  padding: 0 10px;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--panel);
+  border-bottom: 2px solid var(--border);
+}
+
+.topbar-planet {
+  font-family: "Silkscreen";
+  color: var(--amber);
+  font-weight: 400;
+  font-size: 18px;
+  text-overflow: ellipsis;
+}
+
+.topbar-meta {
+  font-family: "Silkscreen";
+  color: var(--amber);
+  font-size: 14px;
+}
+
+.gear-strip {
+  align-items: center;
+  gap: 8px;
+}
+
+.gear-pill {
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+}
+
+.gear-pill.taken,
+.gear-pill.down,
+.gear-pill.off {
+  opacity: 0.25;
+}
+
+.hud-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.hud-gem-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.gem-badge {
+  margin-left: 10px;
+  height: 34px;
+  padding: 0 4px;
+  align-items: center;
+  gap: 6px;
+}
+
+.gem-count {
+  font-family: "Jersey";
+  color: var(--phosphor);
+  font-size: 26px;
+}
+
+/* ---- Shared Recessed Panel & Header System ---- */
+
+.panel-box {
+  background-color: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  padding: 6px;
+  gap: 5px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.panel-header {
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 2px 8px;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.panel-title {
+  font-family: "Silkscreen";
+  color: var(--phosphor);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.panel-meta {
+  font-family: "Jersey";
+  color: var(--amber);
+  font-size: 22px;
+}
+
+.section-title {
+  font-family: "Silkscreen";
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.section-gap {
+  margin-top: 2px;
+}
+
+.pager-btn {
+  width: 32px;
+  height: 24px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--panel);
+  border: 2px solid var(--border-hi);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.pager-btn:pressed {
+  background-color: var(--panel-hi);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.pager-t {
+  font-family: "Silkscreen";
+  color: var(--phosphor);
+  font-size: 14px;
+}
+
+.pager-label {
+  padding: 0 2px;
+  font-family: "Jersey";
+  color: var(--amber);
+  font-size: 19px;
+}
+
+bar.progress-bar {
+  width: 100%;
+  height: 10px;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+bar.progress-bar > fill {
+  background-color: var(--phosphor);
+}
+
+/* ---- Waiting / Boot Screen ---- */
+
+.boot {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px;
+}
+
+.boot-plate {
+  width: 400px;
+  padding: 12px 16px 18px;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--panel);
+  border: 2px solid var(--border-hi);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.boot-hdr {
+  width: 100%;
+}
+
+.boot-title {
+  font-family: "Silkscreen";
+  color: var(--phosphor);
+  font-size: 24px;
+}
+
+.boot-sub {
+  font-family: "Jersey";
+  font-size: 22px;
+  color: var(--amber);
+}
+
+.wait-open {
+  padding: 10px 22px;
+  background-color: var(--panel-hi);
+  border: 2px solid var(--amber);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.wait-open:pressed {
+  opacity: 0.75;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.wait-open-t {
+  font-family: "Silkscreen";
+  color: var(--amber);
+  font-size: 14px;
+}
+
+/* ---- Tab 1: Planet Map + Left Vertical Legend + Single-Line Telemetry ---- */
+
+.map-legend {
+  flex-shrink: 0;
+  width: 112px;
+  height: 100%;
+  padding: 5px 8px;
+  justify-content: space-between;
+  background-color: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.legend-item {
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-pair {
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.swatch {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  border: 1px solid var(--ink);
+}
+
+.swatch-tri,
+.legend-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.sw-you {
+  background-color: var(--coral);
+  border: 2px solid var(--amber);
+  border-radius: 7px;
+}
+
+.sw-chkpt    { background-color: #ffffff; }
+.sw-door     { background-color: #b87aff; }
+.sw-chest    { background-color: #ffe14d; }
+.sw-disk     { background-color: #ff9f43; }
+.sw-npc      { background-color: #ff70d9; }
+.sw-npc-done { background-color: #4dff88; }
+.sw-spike    { background-color: #ff4b4b; }
+.sw-restore  { background-color: #7aa4b8; }
+
+.legend-t {
+  font-family: "Jersey";
+  color: var(--text);
+  font-size: 18px;
+}
+
+.map-right {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  gap: 6px;
+}
+
+.map-frame {
+  position: relative;
+  width: 404px;
+  height: 308px;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.map-pan {
+  position: relative;
+  width: 400px;
+  height: 304px;
+}
+
+.map-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 400px;
+  height: 304px;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 0px;
+  padding: 0px;
+  width: 400px;
+  height: 304px;
+}
+
+.map-cell {
+  height: 26px;
+  background-color: #0b1622;
+}
+
+.map-cell.explored {
+  background-color: #36b5c9;
+}
+
+.map-cell.here {
+  background-color: #6df7e2;
+}
+
+.map-markers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 400px;
+  height: 304px;
+  pointer-events: none;
+}
+
+.map-marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.maxwell-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.maxwell-ring {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--amber);
+  border-radius: 9px;
+}
+
+.maxwell-dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--coral);
+  border-radius: 4px;
+}
+
+.wrap-badge {
+  position: absolute;
+  top: 6px;
+  font-family: "Silkscreen";
+  font-size: 11px;
+  color: var(--muted);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.map-empty {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-empty-text {
+  font-family: "Jersey";
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.map-bar {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 8px;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+}
+
+.map-pct {
+  font-family: "Jersey";
+  color: var(--phosphor);
+  font-size: 24px;
+}
+
+.map-room {
+  font-family: "Silkscreen";
+  color: var(--amber);
+  font-size: 12px;
+}
+
+.map-coords {
+  font-family: "Jersey";
+  color: var(--text);
+  font-size: 20px;
+}
+
+.zoom-ctl {
+  align-items: center;
+  gap: 5px;
+}
+
+.mode-key {
+  height: 30px;
+  padding: 0 8px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border-hi);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.mode-key.active {
+  background-color: #1f454f;
+  border-color: var(--amber);
+}
+
+.mode-key-t {
+  font-family: "Silkscreen";
+  color: var(--phosphor);
+  font-size: 11px;
+}
+
+.mode-key.active .mode-key-t {
+  color: var(--amber);
+}
+
+.zoom-key {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border-hi);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.zoom-key:pressed, .mode-key:pressed {
+  opacity: 0.75;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.zoom-key-t {
+  font-family: "Silkscreen";
+  color: var(--phosphor);
+  font-size: 18px;
+}
+
+/* ---- Tab 2: Items (ON/OFF Modules + Centered Title-Only Key Items) ---- */
+
+.two-col {
+  gap: 8px;
+}
+
+.col {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mod-list {
+  gap: 4px;
+}
+
+.mod-card {
+  height: 38px;
+  padding: 0 7px;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.mod-card.on {
+  background-color: var(--panel-hi);
+  border-color: var(--border-hi);
+  color: var(--text);
+}
+
+.mod-card.taken {
+  background-color: #2c2110;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.mod-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.mod-body {
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.mod-top {
+  align-items: center;
+  gap: 4px;
+}
+
+.mod-name {
+  font-family: "Jersey";
+  font-size: 20px;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+
+.mod-tag {
+  font-family: "Silkscreen";
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.mod-card.on .mod-tag {
+  color: var(--phosphor);
+}
+
+.mod-card.taken .mod-tag {
+  color: var(--amber);
+}
+
+bar.mod-meter {
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+bar.mod-meter.on > fill {
+  background-color: var(--phosphor);
+}
+
+bar.mod-meter.taken > fill {
+  background-color: var(--amber);
+}
+
+.charge-bar {
+  margin-top: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.charge-slot {
+  height: 44px;
+  padding: 0 4px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+  opacity: 0.55;
+}
+
+.charge-slot.on {
+  opacity: 1;
+  background-color: var(--panel-hi);
+  border-color: var(--amber);
+  color: var(--amber);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.charge-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.charge-name {
+  font-family: "Jersey";
+  font-size: 17px;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+
+.key-list {
+  gap: 6px;
+}
+
+.key-row {
+  height: 55px;
+  padding: 0 10px;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+}
+
+.key-row.on {
+  background-color: var(--panel-hi);
+  border-color: var(--border-hi);
+  color: var(--text);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.key-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.key-body {
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.key-name {
+  font-family: "Jersey";
+  font-size: 24px;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+
+/* ---- Tab 3: Tasks (Thinner High-Readability Header & Steps) ---- */
+
+.quest-panel {
+  flex: 1;
+  min-height: 0;
+}
+
+.quest-list {
+  gap: 6px;
+}
+
+.quest-row {
+  padding: 7px 10px;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+}
+
+.quest-row.active {
+  background-color: var(--panel-hi);
+  border-color: var(--border-hi);
+  border-left: 5px solid var(--amber);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.quest-row.done {
+  padding: 6px 10px;
+  background-color: var(--bg-deep);
+  opacity: 0.72;
+}
+
+.quest-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.quest-dot.active {
+  background-color: var(--amber);
+}
+
+.quest-dot.done {
+  background-color: var(--phosphor);
+}
+
+.quest-body {
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.quest-title {
+  font-family: "Silkscreen";
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+
+.quest-title.done {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.quest-step {
+  font-family: "Jersey";
+  font-size: 24px;
+  color: var(--phosphor);
+  text-overflow: ellipsis;
+}
+
+.quest-planet {
+  font-family: "Jersey";
+  font-size: 20px;
+  color: var(--amber);
+}
+
+/* ---- Tab 4: Collect (Tall Totals Header + 4-Per-Page Disks + Cards) ---- */
+
+.collect-strip {
+  flex-shrink: 0;
+  height: 54px;
+  padding: 4px 10px;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+}
+
+.cstrip-col {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+.cstrip-v {
+  font-family: "Jersey";
+  color: var(--phosphor);
+  font-size: 25px;
+  line-height: 24px;
+}
+
+.cstrip-k {
+  font-family: "Silkscreen";
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.collect-cols {
+  flex: 1;
+  min-height: 0;
+}
+
+.cassette-list {
+  gap: 6px;
+}
+
+.cassette-card {
+  height: 56px;
+  padding: 0 9px;
+  align-items: center;
+  gap: 9px;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+}
+
+.cassette-card.on {
+  background-color: var(--panel-hi);
+  border-color: var(--amber);
+  border-left: 4px solid var(--amber);
+  color: var(--text);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.cassette-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.cassette-body {
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.cassette-top {
+  align-items: center;
+  gap: 4px;
+}
+
+.cassette-code {
+  font-family: "Silkscreen";
+  font-size: 11px;
+  color: var(--amber-dim);
+}
+
+.cassette-card.on .cassette-code {
+  color: var(--amber);
+}
+
+.cassette-state {
+  font-family: "Silkscreen";
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.cassette-card.on .cassette-state {
+  color: var(--phosphor);
+}
+
+.cassette-name {
+  font-family: "Jersey";
+  font-size: 24px;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.friend-card {
+  height: 35px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+}
+
+.friend-card.owned {
+  background-color: var(--panel-hi);
+  border-color: var(--phosphor);
+  color: var(--phosphor);
+}
+
+.friend-card.selected {
+  border-color: var(--amber);
+  background-color: #332610;
+  color: var(--amber);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.friend-num {
+  font-family: "Jersey";
+  font-size: 20px;
+  color: inherit;
+}
+
+.card-inspector {
+  flex: 1;
+  min-height: 0;
+  padding: 5px 7px;
+  gap: 3px;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border-hi);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.card-inspector-top {
+  align-items: center;
+  gap: 6px;
+}
+
+.card-badge {
+  font-family: "Jersey";
+  padding: 1px 6px;
+  background-color: var(--phosphor);
+  color: var(--ink);
+  font-size: 17px;
+  border-radius: 2px;
+}
+
+.card-name {
+  flex: 1;
+  font-family: "Jersey";
+  font-size: 21px;
+  color: var(--phosphor);
+  text-overflow: ellipsis;
+}
+
+.card-inspector-body {
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.card-art {
+  width: 76px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.card-meta-col {
+  flex: 1;
+  min-width: 0;
+  gap: 1px;
+}
+
+.card-origin {
+  font-family: "Jersey";
+  font-size: 17px;
+  color: var(--amber);
+  text-overflow: ellipsis;
+}
+
+.card-goal {
+  font-family: "Jersey";
+  font-size: 18px;
+  color: var(--text);
+  white-space: normal;
+}
+
+/* ---- Tab 4 v0.7.5: 2x4 Split Collectables List, Scrollable Planet Counts & 2x3 Scorecards ---- */
+
+.collect-home,
+.collect-planets,
+.collect-games {
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+}
+
+.collect-lists {
+  flex: 1;
+  min-height: 0;
+  gap: 8px;
+}
+
+.clist-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 6px 10px;
+  gap: 4px;
+}
+
+.clist-hdr {
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--border);
+}
+
+.clist-hdr.planet {
+  border-bottom-color: var(--phosphor-dim);
+}
+
+.clist-hdr.planet .clist-hdr-t {
+  color: var(--phosphor);
+}
+
+.clist-hdr.global .clist-hdr-t {
+  color: var(--amber);
+}
+
+.clist {
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+}
+
+.clist-row {
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.clist-row:last-child {
+  border-bottom: none;
+}
+
+.clist-count {
+  flex-shrink: 0;
+  min-width: 62px;
+  font-family: "Jersey";
+  font-size: 28px;
+  color: var(--amber);
+}
+
+.clist-row.complete .clist-count {
+  color: var(--phosphor);
+}
+
+.clist-title {
+  flex: 1;
+  min-width: 0;
+  font-family: "Jersey";
+  font-size: 24px;
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+
+.clist-row.complete .clist-title {
+  color: var(--phosphor);
+}
+
+.collect-actions {
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.cswitch-btn {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 12px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.cswitch-btn.primary {
+  background-color: var(--panel-hi);
+  border-color: var(--border-hi);
+}
+
+.cswitch-btn:pressed {
+  opacity: 0.8;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.cswitch-t {
+  font-family: "Silkscreen";
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.cswitch-btn.primary .cswitch-t {
+  color: var(--phosphor);
+}
+
+.cplan-hdr {
+  flex-shrink: 0;
+  padding-bottom: 4px;
+  align-items: center;
+  gap: 8px;
+}
+
+.cplan-title {
+  color: var(--phosphor);
+  font-size: 14px;
+}
+
+.cback-btn {
+  height: 28px;
+  padding: 0 12px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--panel-hi);
+  border: 2px solid var(--border-hi);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.cback-btn:pressed {
+  opacity: 0.75;
+}
+
+.cback-t {
+  font-family: "Silkscreen";
+  font-size: 11px;
+  color: var(--phosphor);
+}
+
+.cplan-cols {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+}
+
+.cplan-col-loc {
+  flex: 1;
+  min-width: 0;
+  font-family: "Silkscreen";
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.cplan-col {
+  flex-shrink: 0;
+  font-family: "Silkscreen";
+  font-size: 10px;
+  color: var(--amber);
+  text-align: center;
+}
+
+.c-cards  { width: 54px; }
+.c-disks  { width: 78px; }
+.c-chests { width: 58px; }
+.c-fruits { width: 50px; }
+
+.cplan-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  gap: 4px;
+}
+
+.cplan-row {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+}
+
+.cplan-row.current {
+  background-color: var(--panel-hi);
+  border-color: var(--border-hi);
+  border-left: 5px solid var(--phosphor);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.cplan-row.other {
+  background-color: var(--panel);
+  border-color: var(--amber-dim);
+  border-left: 5px solid var(--amber);
+}
+
+.cplan-loc {
+  flex: 1;
+  min-width: 0;
+  gap: 1px;
+}
+
+.cplan-name {
+  font-family: "Jersey";
+  font-size: 22px;
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+
+.cplan-row.current .cplan-name {
+  color: var(--phosphor);
+}
+
+.cplan-row.other .cplan-name {
+  color: var(--amber);
+}
+
+.cplan-sub {
+  font-family: "Silkscreen";
+  font-size: 9px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+}
+
+.cplan-val {
+  flex-shrink: 0;
+  font-family: "Jersey";
+  font-size: 22px;
+  color: var(--text);
+  text-align: center;
+}
+
+.cplan-val.done {
+  color: var(--phosphor);
+}
+
+.cplan-val.empty {
+  color: var(--muted);
+  opacity: 0.45;
+}
+
+.chint-btn {
+  height: 24px;
+  padding: 0 8px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+}
+
+.chint-btn.active {
+  background-color: #332610;
+  border-color: var(--amber);
+}
+
+.chint-t {
+  font-family: "Silkscreen";
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.chint-btn.active .chint-t {
+  color: var(--amber);
+}
+
+.mg-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.mg-card {
+  padding: 6px 9px;
+  justify-content: center;
+  gap: 2px;
+  background-color: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.mg-top {
+  align-items: center;
+  gap: 6px;
+}
+
+.mg-title {
+  font-family: "Silkscreen";
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--phosphor);
+}
+
+.mg-rank {
+  padding: 1px 6px;
+  font-family: "Jersey";
+  font-size: 18px;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--muted);
+}
+
+.mg-rank.set {
+  background-color: #332610;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.mg-line {
+  font-family: "Jersey";
+  font-size: 20px;
+  color: var(--text);
+}
+
+.mg-line2 {
+  font-family: "Jersey";
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.mg-loc {
+  font-family: "Silkscreen";
+  font-size: 9px;
+  color: var(--amber);
+}
+
+.mg-footer {
+  flex-shrink: 0;
+  gap: 6px;
+  align-items: center;
+}
+
+.mg-loc-btn {
+  height: 44px;
+  padding: 0 10px;
+}
+
+/* ---- Bottom 4-Tab Text-Only pawsOS Navbar ---- */
+
+.navbar {
+  flex-shrink: 0;
+  height: 54px;
+  padding: 4px 8px;
+  gap: 8px;
+  background-color: var(--panel);
+  border-top: 2px solid var(--border);
+}
+
+.nav-tab {
+  flex: 1;
+  height: 100%;
+  padding: 0 4px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+}
+
+.nav-tab.active {
+  background-color: var(--panel-hi);
+  border-color: var(--border-hi);
+  border-top: 4px solid var(--phosphor);
+  box-shadow: 0 -2px 0 var(--ink);
+}
+
+.nav-tab:pressed {
+  opacity: 0.75;
+}
+
+.nav-label {
+  font-family: "Silkscreen";
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.nav-tab.active .nav-label {
+  color: var(--phosphor);
+}
+
+/* ---- Map Tab: Galaxy Destination Briefing ---- */
+
+.map-page-root {
+  flex: 1;
+  min-height: 0;
+}
+
+.content-map {
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+}
+
+.travel-briefing {
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+}
+
+.travel-head {
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.travel-cur-tag {
+  padding: 1px 6px;
+  font-family: "Silkscreen";
+  font-size: 11px;
+  color: var(--ink);
+  background-color: var(--phosphor);
+  border-radius: 2px;
+}
+
+.travel-title-row {
+  align-items: center;
+  padding: 0 4px;
+}
+
+.travel-planet {
+  font-family: "Silkscreen";
+  font-size: 20px;
+  color: var(--amber);
+  text-overflow: ellipsis;
+}
+
+.travel-code {
+  font-family: "Silkscreen";
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.travel-stats {
+  flex-direction: row;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.travel-stat-card {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background-color: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.travel-stat-card.done {
+  border-color: var(--border-hi);
+  background-color: var(--panel-hi);
+}
+
+.travel-stat-card.empty {
+  opacity: 0.45;
+}
+
+.travel-stat-label {
+  font-family: "Silkscreen";
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.travel-stat-val {
+  font-family: "Jersey";
+  font-size: 26px;
+  color: var(--text);
+}
+
+.travel-stat-card.done .travel-stat-val {
+  color: var(--phosphor);
+}
+
+.travel-stat-card.empty .travel-stat-val {
+  color: var(--muted);
+}
+
+.travel-tasks {
+  flex: 1;
+  min-height: 0;
+  gap: 5px;
+}
+
+.travel-task-list {
+  flex: 1;
+  min-height: 0;
+  gap: 4px;
+}
+
+.travel-task-row {
+  padding: 4px 8px;
+  gap: 1px;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.travel-task-title {
+  font-family: "Silkscreen";
+  font-size: 13px;
+  color: var(--amber);
+  text-overflow: ellipsis;
+}
+
+.travel-task-step {
+  font-family: "Jersey";
+  font-size: 19px;
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+
+.travel-task-empty {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.travel-task-empty-t {
+  font-family: "Silkscreen";
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.travel-mg {
+  flex-shrink: 0;
+  align-items: center;
+  padding: 5px 10px;
+}
+
+.travel-mg-val {
+  font-family: "Jersey";
+  font-size: 21px;
+  color: var(--phosphor);
+}

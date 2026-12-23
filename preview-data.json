@@ -1,0 +1,1957 @@
+{
+  "ready": true,
+  "waiting": false,
+  "waitMessage": "Waiting for active Goodboy Galaxy gameplay...",
+  "nav": {
+    "map": true,
+    "items": false,
+    "tasks": false,
+    "collect": false
+  },
+  "planet": {
+    "name": "THE OUTPOST",
+    "code": "OUT",
+    "roomLabel": "RM 31",
+    "hasFriends": true,
+    "friendText": "2/3",
+    "hasGateRed": true,
+    "hasGateBlue": true,
+    "hasGateGreen": true,
+    "clearedRed": true,
+    "clearedBlue": false,
+    "clearedGreen": false
+  },
+  "hud": {
+    "hpText": "SHIELD OK",
+    "blasterOk": true,
+    "blasterTaken": false,
+    "blasterOff": false,
+    "jetpackOk": true,
+    "jetpackTaken": false,
+    "jetpackOff": false,
+    "shieldOk": true,
+    "shieldDown": false,
+    "shieldTaken": false,
+    "shieldOff": false,
+    "gemsText": "148",
+    "blasterIcon": "asset:ui/ic-blaster.png",
+    "jetpackIcon": "asset:ui/ic-jetpack.png",
+    "shieldIcon": "asset:ui/ic-shield.png"
+  },
+  "travel": {
+    "active": false,
+    "notActive": true,
+    "name": "THE OUTPOST",
+    "code": "P02",
+    "isCurrent": true,
+    "mappedText": "42%",
+    "mappedRatio": 0.42,
+    "stats": [
+      { "label": "CARDS", "value": "2/4", "done": false, "empty": false },
+      { "label": "DISKS", "value": "1/2", "done": false, "empty": false },
+      { "label": "CHESTS", "value": "1/4", "done": false, "empty": false },
+      { "label": "FRUIT", "value": "0/1", "done": false, "empty": false },
+      { "label": "CHKPTS", "value": "2/2", "done": true, "empty": false }
+    ],
+    "tasks": [
+      { "title": "FIND SPARE PARTS", "step": "to fix the observatory! (2/3)" }
+    ],
+    "hasTasks": true,
+    "noTasks": false,
+    "taskMeta": "1 OPEN",
+    "hasMinigame": false,
+    "minigameTitle": "",
+    "minigameText": ""
+  },
+  "map": {
+    "has": true,
+    "none": false,
+    "legendDiskIcon": "asset:ui/ic-cassette.png",
+    "hasImage": false,
+    "hasGrid": true,
+    "image": "",
+    "cells": [
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": true
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": false,
+        "here": false
+      },
+      {
+        "explored": true,
+        "here": false
+      }
+    ],
+    "onMap": true,
+    "x": 206,
+    "y": 222,
+    "follow": true,
+    "nextFollow": "0",
+    "modeLabel": "FOLLOW 2x",
+    "title": "60%",
+    "coords": "X:112 Y:100",
+    "exploredText": "14/23 SEC",
+    "status": "THE OUTPOST \u00b7 60%",
+    "markers": [],
+    "hasMarkers": false,
+    "imgX": "0",
+    "imgY": "0",
+    "imgW": "400",
+    "imgH": "304",
+    "isFull": false,
+    "prevFZoom": "1",
+    "nextFZoom": "3",
+    "roomLabel": "RM 31",
+    "hasWrapIndicators": false,
+    "seamLeftX": "34",
+    "seamRightX": "354"
+  },
+  "items": {
+    "summary": "5/124 ITEMS \u00b7 2/46 DISKS",
+    "keyCountText": "2",
+    "diskCountText": "2/46",
+    "diskSummary": "2/46",
+    "keyPageText": "1/1",
+    "prevKeyPage": "0",
+    "nextKeyPage": "0",
+    "diskPageText": "1/12",
+    "prevDiskPage": "11",
+    "nextDiskPage": "1",
+    "modules": [
+      {
+        "name": "BLASTER",
+        "icon": "asset:ui/ic-blaster.png",
+        "statusTag": "ON",
+        "meter": 1,
+        "on": true,
+        "off": false,
+        "taken": false
+      },
+      {
+        "name": "SHIELD GENERATOR",
+        "icon": "asset:ui/ic-shield.png",
+        "statusTag": "ON",
+        "meter": 1,
+        "on": true,
+        "off": false,
+        "taken": false
+      },
+      {
+        "name": "JETPACK",
+        "icon": "asset:ui/ic-jetpack.png",
+        "statusTag": "TAKEN",
+        "meter": 0.5,
+        "on": false,
+        "off": true,
+        "taken": true
+      },
+      {
+        "name": "?????????",
+        "icon": "asset:ui/ic-keyitem.png",
+        "statusTag": "OFF",
+        "meter": 0,
+        "on": false,
+        "off": true,
+        "taken": false
+      },
+      {
+        "name": "?????????",
+        "icon": "asset:ui/ic-keyitem.png",
+        "statusTag": "OFF",
+        "meter": 0,
+        "on": false,
+        "off": true,
+        "taken": false
+      },
+      {
+        "name": "?????????",
+        "icon": "asset:ui/ic-keyitem.png",
+        "statusTag": "OFF",
+        "meter": 0,
+        "on": false,
+        "off": true,
+        "taken": false
+      }
+    ],
+    "keyItems": [
+      {
+        "name": "SPRACKLIGHT",
+        "desc": "spare part 1 of 4 what does it do?",
+        "icon": "asset:ui/ic-keyitem.png",
+        "on": true,
+        "off": false
+      },
+      {
+        "name": "SMUGSOCKET",
+        "desc": "spare part 4 of 4 electrocutie",
+        "icon": "asset:ui/ic-keyitem.png",
+        "on": true,
+        "off": false
+      }
+    ],
+    "cassettes": [
+      {
+        "code": "TRK 01",
+        "name": "THE OUTPOST",
+        "statusText": "UNLOCKED",
+        "on": true,
+        "off": false
+      },
+      {
+        "code": "TRK 02",
+        "name": "OBSERVATORY",
+        "statusText": "UNLOCKED",
+        "on": true,
+        "off": false
+      },
+      {
+        "code": "TRK 03",
+        "name": "?????????",
+        "statusText": "LOCKED",
+        "on": false,
+        "off": true
+      },
+      {
+        "code": "TRK 04",
+        "name": "?????????",
+        "statusText": "LOCKED",
+        "on": false,
+        "off": true
+      }
+    ],
+    "charges": [
+      {
+        "name": "BLAST",
+        "icon": "asset:ui/ic-blaster.png",
+        "on": true,
+        "off": false
+      },
+      {
+        "name": "SHRINK",
+        "icon": "asset:ui/ic-blaster.png",
+        "on": false,
+        "off": true
+      },
+      {
+        "name": "TELEPORT",
+        "icon": "asset:ui/ic-blaster.png",
+        "on": false,
+        "off": true
+      }
+    ]
+  },
+  "quests": {
+    "summary": "2% \u00b7 1 ACTIVE \u00b7 1 DONE",
+    "pct": 0.02,
+    "hasPages": false,
+    "pageText": "1/1",
+    "prevPage": "0",
+    "nextPage": "0",
+    "active": [
+      {
+        "title": "POINTS? CHECK!",
+        "planet": "GALAXY",
+        "step": "Activate all checkpoints (1/38)",
+        "done": false
+      }
+    ],
+    "completed": [
+      {
+        "title": "DELIVER SPARE PARTS",
+        "planet": "OUTPOST",
+        "step": "COMPLETED",
+        "done": true
+      }
+    ]
+  },
+  "cards": {
+    "list": [
+      {
+        "idx": "0",
+        "num": "#01",
+        "owned": true,
+        "selected": true
+      },
+      {
+        "idx": "1",
+        "num": "#02",
+        "owned": true,
+        "selected": false
+      },
+      {
+        "idx": "2",
+        "num": "#03",
+        "owned": true,
+        "selected": false
+      },
+      {
+        "idx": "3",
+        "num": "#04",
+        "owned": true,
+        "selected": false
+      },
+      {
+        "idx": "4",
+        "num": "#05",
+        "owned": false,
+        "selected": false
+      },
+      {
+        "idx": "5",
+        "num": "#06",
+        "owned": false,
+        "selected": false
+      },
+      {
+        "idx": "6",
+        "num": "#07",
+        "owned": false,
+        "selected": false
+      },
+      {
+        "idx": "7",
+        "num": "#08",
+        "owned": false,
+        "selected": false
+      },
+      {
+        "idx": "8",
+        "num": "#09",
+        "owned": false,
+        "selected": false
+      },
+      {
+        "idx": "9",
+        "num": "#10",
+        "owned": false,
+        "selected": false
+      },
+      {
+        "idx": "10",
+        "num": "#11",
+        "owned": false,
+        "selected": false
+      },
+      {
+        "idx": "11",
+        "num": "#12",
+        "owned": false,
+        "selected": false
+      }
+    ],
+    "countText": "4/67",
+    "pctText": "5%",
+    "pct": 0.05970149253731343,
+    "selected": {
+      "num": "#01",
+      "name": "PROFESSOR PUFF",
+      "role": "OUTPOST ASTRONOMER",
+      "goal": "Discover true beauty",
+      "hasArt": false,
+      "art": ""
+    },
+    "pageText": "1/6",
+    "prevPage": "5",
+    "nextPage": "1"
+  },
+  "totals": {
+    "chests": "4/30",
+    "fruits": "6/30",
+    "chkpts": "5/38",
+    "beasties": "0/18"
+  },
+  "collect": {
+    "isHome": true,
+    "isPlanets": false,
+    "isGames": false,
+    "planetList": [
+      {
+        "count": "24/67",
+        "title": "Friendship Cards",
+        "complete": false
+      },
+      {
+        "count": "12/46",
+        "title": "Cassettes",
+        "complete": false
+      },
+      {
+        "count": "8/30",
+        "title": "Chests",
+        "complete": false
+      },
+      {
+        "count": "6/30",
+        "title": "Fruit",
+        "complete": false
+      }
+    ],
+    "globalList": [
+      {
+        "count": "11/38",
+        "title": "Checkpoints",
+        "complete": false
+      },
+      {
+        "count": "4/18",
+        "title": "Beasties",
+        "complete": false
+      },
+      {
+        "count": "4/10",
+        "title": "Pooki Packs",
+        "complete": false
+      },
+      {
+        "count": "5/12",
+        "title": "Fish (Saltsoup Basin)",
+        "complete": false
+      }
+    ],
+    "planets": [
+      {
+        "name": "THE OUTPOST",
+        "sub": "P02 \u00b7 RM 31, 32, 33",
+        "isCurrent": true,
+        "isOther": false,
+        "cards": "2/4",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "1/2",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "2/4",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "1/1",
+        "fruitsDone": true,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "CROXCO SCRAPHEAP",
+        "sub": "P03 \u00b7 RM 4, 5, 6",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "5/8",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "2/2",
+        "disksDone": true,
+        "disksEmpty": false,
+        "chests": "1/2",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "1/1",
+        "fruitsDone": true,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "ZANDUNIA",
+        "sub": "P04 \u00b7 RM 49, 50, 51",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "4/7",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "0/1",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "2/3",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "3/6",
+        "fruitsDone": false,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "RUMBLY JUNGLE",
+        "sub": "P05 \u00b7 RM 36, 37",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "3/6",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "1/2",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "1/3",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "1/3",
+        "fruitsDone": false,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "WYTCHBERG",
+        "sub": "P06 \u00b7 RM 45, 46, 47",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "2/5",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "1/2",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "1/2",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "0/4",
+        "fruitsDone": false,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "TOTUMMY TEMPLES",
+        "sub": "P07 \u00b7 RM 38-43",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "3/8",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "1/2",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "1/2",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "0/3",
+        "fruitsDone": false,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "GRAND ZOOTEL",
+        "sub": "P08 \u00b7 RM 52, 53",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "1/1",
+        "cardsDone": true,
+        "cardsEmpty": false,
+        "disks": "1/2",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "-",
+        "chestsDone": false,
+        "chestsEmpty": true,
+        "fruits": "-",
+        "fruitsDone": false,
+        "fruitsEmpty": true
+      },
+      {
+        "name": "RESONARION",
+        "sub": "P09 \u00b7 RM 34, 35",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "1/3",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "1/2",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "-",
+        "chestsDone": false,
+        "chestsEmpty": true,
+        "fruits": "0/1",
+        "fruitsDone": false,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "LUNAR PENITENTIARY",
+        "sub": "P10 \u00b7 RM 20-29",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "1/5",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "0/1",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "0/1",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "-",
+        "fruitsDone": false,
+        "fruitsEmpty": true
+      },
+      {
+        "name": "ECHELON L. CENTRAL",
+        "sub": "P11 \u00b7 RM 15",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "1/3",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "0/1",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "0/1",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "0/1",
+        "fruitsDone": false,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "ECHELON L. RESIDENTIAL",
+        "sub": "P12 \u00b7 RM 12, 13",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "1/6",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "0/3",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "0/3",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "0/6",
+        "fruitsDone": false,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "ECHELON MEGA MALL",
+        "sub": "P13 \u00b7 RM 14",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "0/4",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "0/2",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "-",
+        "chestsDone": false,
+        "chestsEmpty": true,
+        "fruits": "0/1",
+        "fruitsDone": false,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "ECHELON L. INDUSTRIAL",
+        "sub": "P14 \u00b7 RM 3, 11, 18",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "0/1",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "0/1",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "0/4",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "0/3",
+        "fruitsDone": false,
+        "fruitsEmpty": false
+      },
+      {
+        "name": "ECHELON UPPER",
+        "sub": "P15 \u00b7 RM 2, 7-10, 16, 17",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "0/3",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "0/2",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "-",
+        "chestsDone": false,
+        "chestsEmpty": true,
+        "fruits": "-",
+        "fruitsDone": false,
+        "fruitsEmpty": true
+      },
+      {
+        "name": "XENOLITH",
+        "sub": "P16 \u00b7 RM 48",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "0/1",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "0/2",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "-",
+        "chestsDone": false,
+        "chestsEmpty": true,
+        "fruits": "-",
+        "fruitsDone": false,
+        "fruitsEmpty": true
+      },
+      {
+        "name": "SALTSOUP BASIN",
+        "sub": "P17 \u00b7 RM 19",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "0/1",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "-",
+        "disksDone": false,
+        "disksEmpty": true,
+        "chests": "-",
+        "chestsDone": false,
+        "chestsEmpty": true,
+        "fruits": "-",
+        "fruitsDone": false,
+        "fruitsEmpty": true
+      },
+      {
+        "name": "GATES OF HEAVEN",
+        "sub": "P18 \u00b7 RM 0, 1",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "0/1",
+        "cardsDone": false,
+        "cardsEmpty": false,
+        "disks": "0/1",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "0/4",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "-",
+        "fruitsDone": false,
+        "fruitsEmpty": true
+      },
+      {
+        "name": "SECRET DIMENSION",
+        "sub": "P19 \u00b7 RM 30",
+        "isCurrent": false,
+        "isOther": false,
+        "cards": "-",
+        "cardsDone": false,
+        "cardsEmpty": true,
+        "disks": "0/1",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "0/1",
+        "chestsDone": false,
+        "chestsEmpty": false,
+        "fruits": "-",
+        "fruitsDone": false,
+        "fruitsEmpty": true
+      },
+      {
+        "name": "OTHER / STORY",
+        "sub": "STORY & NON-PICKUP UNLOCKS",
+        "isCurrent": false,
+        "isOther": true,
+        "cards": "-",
+        "cardsDone": false,
+        "cardsEmpty": true,
+        "disks": "4/17",
+        "disksDone": false,
+        "disksEmpty": false,
+        "chests": "-",
+        "chestsDone": false,
+        "chestsEmpty": true,
+        "fruits": "-",
+        "fruitsDone": false,
+        "fruitsEmpty": true
+      }
+    ],
+    "games": [
+      {
+        "title": "POOPSWEEPER",
+        "rank": "S",
+        "hasRank": true,
+        "line1": "BEST: 0:14",
+        "line2": "WINS: 5 / 5",
+        "loc": "pawsOS",
+        "showHint": false
+      },
+      {
+        "title": "FISHING",
+        "rank": "42%",
+        "hasRank": true,
+        "line1": "SPECIES: 5 / 12",
+        "line2": "BLUE YAMO QUEST",
+        "loc": "SALTSOUP BASIN",
+        "showHint": false
+      },
+      {
+        "title": "WOOFER",
+        "rank": "A",
+        "hasRank": true,
+        "line1": "STD: 710",
+        "line2": "SPC: --",
+        "loc": "RESONARION \u00b7 TOWER",
+        "showHint": false
+      },
+      {
+        "title": "TWEETER",
+        "rank": "C",
+        "hasRank": true,
+        "line1": "STD: 340",
+        "line2": "SPC: --",
+        "loc": "RESONARION \u00b7 TOWER",
+        "showHint": false
+      },
+      {
+        "title": "BURGERDOG",
+        "rank": "--",
+        "hasRank": false,
+        "line1": "STD: 61,400",
+        "line2": "SPC: --",
+        "loc": "ECHELON L. RES.",
+        "showHint": false
+      },
+      {
+        "title": "LILAC FORCE",
+        "rank": "A+",
+        "hasRank": true,
+        "line1": "HI: 84,200",
+        "line2": "S-RANK: 100,000+",
+        "loc": "ECHELON L. RES.",
+        "showHint": false
+      }
+    ],
+    "mgHints": false,
+    "nextMgHints": "1",
+    "mgHintBtnText": "SHOW LOC"
+  }
+}

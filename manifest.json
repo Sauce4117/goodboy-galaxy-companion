@@ -1,0 +1,22 @@
+{
+  "id": "goodboy-galaxy-companion",
+  "name": "Goodboy Galaxy Companion",
+  "version": "0.8.0",
+  "author": "Sauce4117",
+  "formatVersion": 2,
+  "match": {
+    "gameCode": [
+      "2GBP"
+    ],
+    "crc32": [
+      "EC2C7F1D"
+    ]
+  },
+  "tickHz": 4,
+  "layout": "layout.json",
+  "styles": [
+    "style.css"
+  ],
+  "script": "main.lua",
+  "values": {}
+}

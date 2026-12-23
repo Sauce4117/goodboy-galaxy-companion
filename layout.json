@@ -1,0 +1,993 @@
+{
+  "type": "box",
+  "id": "screen",
+  "class": "screen-root",
+  "children": [
+    {
+      "type": "box",
+      "class": "waiting",
+      "visibleIf": "$waiting",
+      "children": [
+        {
+          "type": "row",
+          "class": "topbar",
+          "children": [
+            { "type": "text", "class": "topbar-planet", "text": "GOODBOY GALAXY" },
+            { "type": "box", "class": "grow", "children": [] },
+            { "type": "text", "class": "topbar-meta", "text": "STANDBY" }
+          ]
+        },
+        {
+          "type": "column",
+          "class": "boot",
+          "children": [
+            {
+              "type": "column",
+              "class": "boot-plate",
+              "children": [
+                {
+                  "type": "row",
+                  "class": "panel-header boot-hdr",
+                  "children": [
+                    { "type": "text", "class": "panel-title", "text": "GOODBOY GALAXY TERMINAL" },
+                    { "type": "box", "class": "grow", "children": [] },
+                    { "type": "text", "class": "panel-meta", "text": "OFFLINE" }
+                  ]
+                },
+                { "type": "text", "class": "boot-title", "text": "pawsOS UPLINK" },
+                { "type": "text", "class": "boot-sub", "text": "{waitMessage}" }
+              ]
+            },
+            {
+              "type": "button",
+              "class": "wait-open",
+              "onClick": [
+                { "set": { "openEarly": "1" } }
+              ],
+              "children": [
+                { "type": "text", "class": "wait-open-t", "text": "OPEN TERMINAL" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "column",
+      "class": "shell",
+      "visibleIf": "$ready",
+      "children": [
+        {
+          "type": "row",
+          "class": "topbar",
+          "children": [
+            { "type": "text", "class": "topbar-planet", "text": "{planet.name}" },
+            { "type": "box", "class": "grow", "children": [] },
+            {
+              "type": "row",
+              "class": "gear-strip",
+              "children": [
+                {
+                  "type": "box",
+                  "class": "gear-pill",
+                  "classIf": {
+                    "ok": "$hud.blasterOk",
+                    "taken": "$hud.blasterTaken",
+                    "off": "$hud.blasterOff"
+                  },
+                  "children": [
+                    { "type": "image", "class": "hud-icon", "src": "$hud.blasterIcon" }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "class": "gear-pill",
+                  "classIf": {
+                    "ok": "$hud.jetpackOk",
+                    "taken": "$hud.jetpackTaken",
+                    "off": "$hud.jetpackOff"
+                  },
+                  "children": [
+                    { "type": "image", "class": "hud-icon", "src": "$hud.jetpackIcon" }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "class": "gear-pill",
+                  "classIf": {
+                    "ok": "$hud.shieldOk",
+                    "down": "$hud.shieldDown",
+                    "taken": "$hud.shieldTaken",
+                    "off": "$hud.shieldOff"
+                  },
+                  "children": [
+                    { "type": "image", "class": "hud-icon", "src": "$hud.shieldIcon" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "class": "gem-badge",
+              "children": [
+                { "type": "image", "class": "hud-gem-icon", "src": "asset:ui/ic-gem.png" },
+                { "type": "text", "class": "gem-count", "text": "{hud.gemsText}" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "pages",
+          "class": "pages",
+          "initial": "map",
+          "pages": [
+            {
+              "name": "map",
+              "child": {
+                "type": "column",
+                "class": "page map-page-root",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "content-map",
+                    "visibleIf": "$travel.notActive",
+                    "children": [
+                  {
+                    "type": "column",
+                    "class": "map-legend",
+                    "children": [
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "box", "class": "swatch sw-you", "children": [] },
+                          { "type": "text", "class": "legend-t", "text": "YOU" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "box", "class": "swatch sw-chkpt", "visibleIf": "$map.isFull", "children": [] },
+                          { "type": "image", "class": "legend-icon", "visibleIf": "$map.follow", "src": "asset:ui/poi-chkpt.png" },
+                          { "type": "text", "class": "legend-t", "text": "CHKPT" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "box", "class": "swatch sw-door", "visibleIf": "$map.isFull", "children": [] },
+                          { "type": "image", "class": "legend-icon", "visibleIf": "$map.follow", "src": "asset:ui/poi-door.png" },
+                          { "type": "text", "class": "legend-t", "text": "DOOR" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "box", "class": "swatch sw-chest", "visibleIf": "$map.isFull", "children": [] },
+                          { "type": "image", "class": "legend-icon", "visibleIf": "$map.follow", "src": "asset:ui/poi-chest.png" },
+                          { "type": "text", "class": "legend-t", "text": "CHEST" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "box", "class": "swatch sw-disk", "visibleIf": "$map.isFull", "children": [] },
+                          { "type": "image", "class": "legend-icon", "visibleIf": "$map.follow", "src": "$map.legendDiskIcon" },
+                          { "type": "text", "class": "legend-t", "text": "DISK" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          {
+                            "type": "row",
+                            "class": "legend-pair",
+                            "visibleIf": "$map.isFull",
+                            "children": [
+                              { "type": "box", "class": "swatch sw-npc", "children": [] },
+                              { "type": "box", "class": "swatch sw-npc-done", "children": [] }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "legend-pair",
+                            "visibleIf": "$map.follow",
+                            "children": [
+                              { "type": "image", "class": "legend-icon", "src": "asset:ui/poi-npc.png" },
+                              { "type": "image", "class": "legend-icon", "src": "asset:ui/poi-npc-done.png" }
+                            ]
+                          },
+                          { "type": "text", "class": "legend-t", "text": "NPC" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "box", "class": "swatch sw-spike", "children": [] },
+                          { "type": "text", "class": "legend-t", "text": "SPIKE" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "image", "class": "swatch-tri", "src": "asset:ui/poi-gred.png" },
+                          { "type": "text", "class": "legend-t", "text": "BLASTER" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "image", "class": "swatch-tri", "src": "asset:ui/poi-ggrn.png" },
+                          { "type": "text", "class": "legend-t", "text": "JETPACK" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "image", "class": "swatch-tri", "src": "asset:ui/poi-gblu.png" },
+                          { "type": "text", "class": "legend-t", "text": "SHIELD" }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend-item",
+                        "children": [
+                          { "type": "box", "class": "swatch sw-restore", "visibleIf": "$map.isFull", "children": [] },
+                          { "type": "image", "class": "legend-icon", "visibleIf": "$map.follow", "src": "asset:ui/poi-restore.png" },
+                          { "type": "text", "class": "legend-t", "text": "RESTORE" }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "class": "map-right",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "map-frame",
+                        "zoom": {
+                          "min": 1,
+                          "max": 3,
+                          "state": "mapZoom"
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "map-pan",
+                            "visibleIf": "$map.has",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "map-img",
+                                "src": "$map.image",
+                                "visibleIf": "$map.hasImage",
+                                "bindStyle": {
+                                  "left": "{map.imgX}px",
+                                  "top": "{map.imgY}px",
+                                  "width": "{map.imgW}px",
+                                  "height": "{map.imgH}px"
+                                }
+                              },
+                              {
+                                "type": "list",
+                                "class": "map-grid",
+                                "items": "$map.cells",
+                                "visibleIf": "$map.hasGrid",
+                                "template": {
+                                  "type": "box",
+                                  "class": "map-cell",
+                                  "classIf": {
+                                    "explored": "$explored",
+                                    "here": "$here"
+                                  },
+                                  "children": []
+                                }
+                              },
+                              {
+                                "type": "list",
+                                "class": "map-markers",
+                                "items": "$map.markers",
+                                "visibleIf": "$map.hasMarkers",
+                                "template": {
+                                  "type": "box",
+                                  "class": "map-marker",
+                                  "bindStyle": {
+                                    "left": "{x}px",
+                                    "top": "{y}px"
+                                  },
+                                  "children": [
+                                    { "type": "image", "class": "marker-icon", "src": "$icon" }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "box",
+                                "class": "maxwell-anchor",
+                                "visibleIf": "$map.onMap",
+                                "bindStyle": {
+                                  "left": "{map.x}px",
+                                  "top": "{map.y}px"
+                                },
+                                "children": [
+                                  { "type": "box", "class": "maxwell-ring", "children": [] },
+                                  { "type": "box", "class": "maxwell-dot", "children": [] }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "wrap-badge",
+                                "visibleIf": "$map.hasWrapIndicators",
+                                "bindStyle": { "left": "{map.seamLeftX}px" },
+                                "text": "<"
+                              },
+                              {
+                                "type": "text",
+                                "class": "wrap-badge",
+                                "visibleIf": "$map.hasWrapIndicators",
+                                "bindStyle": { "left": "{map.seamRightX}px" },
+                                "text": ">"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "map-empty",
+                            "visibleIf": "$map.none",
+                            "children": [
+                              { "type": "text", "class": "map-empty-text", "text": "{map.status}" }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "map-bar",
+                        "children": [
+                          { "type": "text", "class": "map-pct", "text": "{map.title}" },
+                          { "type": "text", "class": "map-room", "text": "{map.roomLabel}" },
+                          { "type": "text", "class": "map-coords", "text": "{map.coords}" },
+                          { "type": "box", "class": "grow", "children": [] },
+                          {
+                            "type": "row",
+                            "class": "zoom-ctl",
+                            "visibleIf": "$map.has",
+                            "children": [
+                              {
+                                "type": "button",
+                                "class": "mode-key",
+                                "classIf": { "active": "$map.follow" },
+                                "onClick": [
+                                  { "set": { "mapFollow": "{map.nextFollow}" } },
+                                  { "zoom": "reset", "state": "mapZoom" }
+                                ],
+                                "children": [
+                                  { "type": "text", "class": "mode-key-t", "text": "{map.modeLabel}" }
+                                ]
+                              },
+                              {
+                                "type": "button",
+                                "class": "zoom-key",
+                                "visibleIf": "$map.follow",
+                                "onClick": [
+                                  { "set": { "followZoom": "{map.prevFZoom}" } },
+                                  { "zoom": "reset", "state": "mapZoom" }
+                                ],
+                                "children": [
+                                  { "type": "text", "class": "zoom-key-t", "text": "-" }
+                                ]
+                              },
+                              {
+                                "type": "button",
+                                "class": "zoom-key",
+                                "visibleIf": "$map.follow",
+                                "onClick": [
+                                  { "set": { "followZoom": "{map.nextFZoom}" } },
+                                  { "zoom": "reset", "state": "mapZoom" }
+                                ],
+                                "children": [
+                                  { "type": "text", "class": "zoom-key-t", "text": "+" }
+                                ]
+                              },
+                              {
+                                "type": "button",
+                                "class": "zoom-key",
+                                "visibleIf": "$map.isFull",
+                                "onClick": { "zoom": "out", "state": "mapZoom" },
+                                "children": [
+                                  { "type": "text", "class": "zoom-key-t", "text": "-" }
+                                ]
+                              },
+                              {
+                                "type": "button",
+                                "class": "zoom-key",
+                                "visibleIf": "$map.isFull",
+                                "onClick": { "zoom": "in", "state": "mapZoom" },
+                                "children": [
+                                  { "type": "text", "class": "zoom-key-t", "text": "+" }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+                  },
+                  {
+                    "type": "column",
+                    "class": "travel-briefing",
+                    "visibleIf": "$travel.active",
+                    "children": [
+                      {
+                        "type": "column",
+                        "class": "panel-box travel-head",
+                        "children": [
+                          {
+                            "type": "row",
+                            "class": "panel-header",
+                            "children": [
+                              { "type": "text", "class": "panel-title", "text": "DESTINATION BRIEFING" },
+                              { "type": "text", "class": "travel-cur-tag", "visibleIf": "$travel.isCurrent", "text": "CURRENT" },
+                              { "type": "box", "class": "grow", "children": [] },
+                              { "type": "text", "class": "panel-meta", "text": "MAPPED {travel.mappedText}" }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "travel-title-row",
+                            "children": [
+                              { "type": "text", "class": "travel-planet", "text": "{travel.name}" },
+                              { "type": "box", "class": "grow", "children": [] },
+                              { "type": "text", "class": "travel-code", "text": "{travel.code}" }
+                            ]
+                          },
+                          {
+                            "type": "bar",
+                            "class": "progress-bar",
+                            "value": "$travel.mappedRatio"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "list",
+                        "class": "travel-stats",
+                        "items": "$travel.stats",
+                        "template": {
+                          "type": "column",
+                          "class": "travel-stat-card",
+                          "classIf": {
+                            "done": "$done",
+                            "empty": "$empty"
+                          },
+                          "children": [
+                            { "type": "text", "class": "travel-stat-label", "text": "{label}" },
+                            { "type": "text", "class": "travel-stat-val", "text": "{value}" }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "column",
+                        "class": "panel-box travel-tasks",
+                        "children": [
+                          {
+                            "type": "row",
+                            "class": "panel-header",
+                            "children": [
+                              { "type": "text", "class": "panel-title", "text": "OPEN TASKS" },
+                              { "type": "box", "class": "grow", "children": [] },
+                              { "type": "text", "class": "panel-meta", "text": "{travel.taskMeta}" }
+                            ]
+                          },
+                          {
+                            "type": "list",
+                            "class": "travel-task-list",
+                            "visibleIf": "$travel.hasTasks",
+                            "items": "$travel.tasks",
+                            "template": {
+                              "type": "column",
+                              "class": "travel-task-row",
+                              "children": [
+                                { "type": "text", "class": "travel-task-title", "text": "{title}" },
+                                { "type": "text", "class": "travel-task-step", "text": "{step}" }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "box",
+                            "class": "travel-task-empty",
+                            "visibleIf": "$travel.noTasks",
+                            "children": [
+                              { "type": "text", "class": "travel-task-empty-t", "text": "NO OPEN TASKS ON THIS PLANET" }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "panel-box travel-mg",
+                        "visibleIf": "$travel.hasMinigame",
+                        "children": [
+                          { "type": "text", "class": "panel-title", "text": "{travel.minigameTitle}" },
+                          { "type": "box", "class": "grow", "children": [] },
+                          { "type": "text", "class": "travel-mg-val", "text": "{travel.minigameText}" }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "items",
+              "child": {
+                "type": "row",
+                "class": "page content-items two-col",
+                "children": [
+                  {
+                    "type": "column",
+                    "class": "panel-box col",
+                    "children": [
+                      {
+                        "type": "row",
+                        "class": "panel-header",
+                        "children": [
+                          { "type": "text", "class": "panel-title", "text": "UTILITY & CHARGE" }
+                        ]
+                      },
+                      {
+                        "type": "list",
+                        "class": "mod-list",
+                        "items": "$items.modules",
+                        "template": {
+                          "type": "row",
+                          "class": "mod-card",
+                          "classIf": { "on": "$on", "off": "$off", "taken": "$taken" },
+                          "children": [
+                            { "type": "image", "class": "mod-icon", "src": "$icon" },
+                            {
+                              "type": "column",
+                              "class": "mod-body",
+                              "children": [
+                                {
+                                  "type": "row",
+                                  "class": "mod-top",
+                                  "children": [
+                                    { "type": "text", "class": "mod-name", "text": "{name}" },
+                                    { "type": "box", "class": "grow", "children": [] },
+                                    { "type": "text", "class": "mod-tag", "text": "{statusTag}" }
+                                  ]
+                                },
+                                { "type": "bar", "class": "mod-meter", "classIf": { "on": "$on", "taken": "$taken" }, "value": "$meter" }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "list",
+                        "class": "charge-bar",
+                        "items": "$items.charges",
+                        "template": {
+                          "type": "row",
+                          "class": "charge-slot",
+                          "classIf": { "on": "$on", "off": "$off" },
+                          "children": [
+                            { "type": "image", "class": "charge-icon", "src": "$icon" },
+                            { "type": "text", "class": "charge-name", "text": "{name}" }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "class": "panel-box col",
+                    "children": [
+                      {
+                        "type": "row",
+                        "class": "panel-header",
+                        "children": [
+                          { "type": "text", "class": "panel-title", "text": "KEY ITEMS" },
+                          { "type": "box", "class": "grow", "children": [] },
+                          {
+                            "type": "button",
+                            "class": "pager-btn",
+                            "onClick": { "set": { "keyPage": "{items.prevKeyPage}" } },
+                            "children": [{ "type": "text", "class": "pager-t", "text": "<" }]
+                          },
+                          { "type": "text", "class": "pager-label", "text": "{items.keyPageText}" },
+                          {
+                            "type": "button",
+                            "class": "pager-btn",
+                            "onClick": { "set": { "keyPage": "{items.nextKeyPage}" } },
+                            "children": [{ "type": "text", "class": "pager-t", "text": ">" }]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "list",
+                        "class": "key-list",
+                        "items": "$items.keyItems",
+                        "template": {
+                          "type": "row",
+                          "class": "key-row",
+                          "classIf": { "on": "$on", "off": "$off" },
+                          "children": [
+                            { "type": "image", "class": "key-icon", "src": "$icon" },
+                            {
+                              "type": "box",
+                              "class": "key-body",
+                              "children": [
+                                { "type": "text", "class": "key-name", "text": "{name}" }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "tasks",
+              "child": {
+                "type": "column",
+                "class": "page content-tasks",
+                "children": [
+                  {
+                    "type": "column",
+                    "class": "panel-box quest-panel",
+                    "children": [
+                      {
+                        "type": "row",
+                        "class": "panel-header",
+                        "children": [
+                          { "type": "text", "class": "panel-title", "text": "TASKS" },
+                          { "type": "box", "class": "grow", "children": [] },
+                          { "type": "text", "class": "panel-meta", "text": "{quests.summary}" },
+                          {
+                            "type": "button",
+                            "class": "pager-btn",
+                            "visibleIf": "$quests.hasPages",
+                            "onClick": { "set": { "questPage": "{quests.prevPage}" } },
+                            "children": [{ "type": "text", "class": "pager-t", "text": "<" }]
+                          },
+                          { "type": "text", "class": "pager-label", "visibleIf": "$quests.hasPages", "text": "{quests.pageText}" },
+                          {
+                            "type": "button",
+                            "class": "pager-btn",
+                            "visibleIf": "$quests.hasPages",
+                            "onClick": { "set": { "questPage": "{quests.nextPage}" } },
+                            "children": [{ "type": "text", "class": "pager-t", "text": ">" }]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "bar",
+                        "class": "progress-bar",
+                        "value": "$quests.pct"
+                      },
+                      {
+                        "type": "list",
+                        "class": "quest-list",
+                        "items": "$quests.active",
+                        "empty": "No active tasks.",
+                        "template": {
+                          "type": "row",
+                          "class": "quest-row active",
+                          "children": [
+                            { "type": "box", "class": "quest-dot active", "children": [] },
+                            {
+                              "type": "column",
+                              "class": "quest-body",
+                              "children": [
+                                { "type": "text", "class": "quest-title", "text": "{title}" },
+                                { "type": "text", "class": "quest-step", "text": "{step}" }
+                              ]
+                            },
+                            { "type": "text", "class": "quest-planet", "text": "{planet}" }
+                          ]
+                        }
+                      },
+                      { "type": "text", "class": "section-title section-gap", "text": "COMPLETED" },
+                      {
+                        "type": "list",
+                        "class": "quest-list",
+                        "items": "$quests.completed",
+                        "empty": "No completed tasks yet.",
+                        "template": {
+                          "type": "row",
+                          "class": "quest-row done",
+                          "children": [
+                            { "type": "box", "class": "quest-dot done", "children": [] },
+                            { "type": "text", "class": "quest-title done", "text": "{title}" },
+                            { "type": "box", "class": "grow", "children": [] },
+                            { "type": "text", "class": "quest-planet", "text": "{planet}" }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "collect",
+              "child": {
+                "type": "column",
+                "class": "page content-collect",
+                "children": [
+                  {
+                    "type": "column",
+                    "class": "collect-home",
+                    "visibleIf": "$collect.isHome",
+                    "children": [
+                      {
+                        "type": "row",
+                        "class": "collect-lists",
+                        "children": [
+                          {
+                            "type": "column",
+                            "class": "panel-box clist-panel",
+                            "children": [
+                              {
+                                "type": "row",
+                                "class": "panel-header clist-hdr planet",
+                                "children": [
+                                  { "type": "text", "class": "panel-title clist-hdr-t", "text": "PLANET TRACKED" }
+                                ]
+                              },
+                              {
+                                "type": "list",
+                                "class": "clist",
+                                "items": "$collect.planetList",
+                                "template": {
+                                  "type": "row",
+                                  "class": "clist-row",
+                                  "classIf": { "complete": "$complete" },
+                                  "children": [
+                                    { "type": "text", "class": "clist-count", "text": "{count}" },
+                                    { "type": "text", "class": "clist-title", "text": "{title}" }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "class": "panel-box clist-panel",
+                            "children": [
+                              {
+                                "type": "row",
+                                "class": "panel-header clist-hdr global",
+                                "children": [
+                                  { "type": "text", "class": "panel-title clist-hdr-t", "text": "GALAXY TOTALS" }
+                                ]
+                              },
+                              {
+                                "type": "list",
+                                "class": "clist",
+                                "items": "$collect.globalList",
+                                "template": {
+                                  "type": "row",
+                                  "class": "clist-row",
+                                  "classIf": { "complete": "$complete" },
+                                  "children": [
+                                    { "type": "text", "class": "clist-count", "text": "{count}" },
+                                    { "type": "text", "class": "clist-title", "text": "{title}" }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "class": "collect-actions",
+                        "children": [
+                          {
+                            "type": "button",
+                            "class": "cswitch-btn primary",
+                            "onClick": [
+                              { "set": { "collectView": "planets" } }
+                            ],
+                            "children": [
+                              { "type": "text", "class": "cswitch-t", "text": "SHOW PLANET / AREA COUNTS" }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "cswitch-btn",
+                            "onClick": [
+                              { "set": { "collectView": "games" } }
+                            ],
+                            "children": [
+                              { "type": "text", "class": "cswitch-t", "text": "SHOW MINIGAME SCORECARDS" }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "class": "collect-planets",
+                    "visibleIf": "$collect.isPlanets",
+                    "children": [
+                      {
+                        "type": "row",
+                        "class": "panel-header cplan-hdr",
+                        "children": [
+                          { "type": "text", "class": "panel-title cplan-title", "text": "PLANET / AREA COUNTS" },
+                          { "type": "box", "class": "grow", "children": [] },
+                          {
+                            "type": "button",
+                            "class": "cback-btn",
+                            "onClick": [
+                              { "set": { "collectView": "home" } }
+                            ],
+                            "children": [{ "type": "text", "class": "cback-t", "text": "BACK" }]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "cplan-cols",
+                        "children": [
+                          { "type": "text", "class": "cplan-col-loc", "text": "PLANET / AREA" },
+                          { "type": "text", "class": "cplan-col c-cards", "text": "CARDS" },
+                          { "type": "text", "class": "cplan-col c-disks", "text": "CASSETTES" },
+                          { "type": "text", "class": "cplan-col c-chests", "text": "CHESTS" },
+                          { "type": "text", "class": "cplan-col c-fruits", "text": "FRUIT" }
+                        ]
+                      },
+                      {
+                        "type": "list",
+                        "class": "cplan-list",
+                        "items": "$collect.planets",
+                        "template": {
+                          "type": "row",
+                          "class": "cplan-row",
+                          "classIf": { "current": "$isCurrent", "other": "$isOther" },
+                          "children": [
+                            {
+                              "type": "column",
+                              "class": "cplan-loc",
+                              "children": [
+                                { "type": "text", "class": "cplan-name", "text": "{name}" },
+                                { "type": "text", "class": "cplan-sub", "text": "{sub}" }
+                              ]
+                            },
+                            { "type": "text", "class": "cplan-val c-cards", "classIf": { "done": "$cardsDone", "empty": "$cardsEmpty" }, "text": "{cards}" },
+                            { "type": "text", "class": "cplan-val c-disks", "classIf": { "done": "$disksDone", "empty": "$disksEmpty" }, "text": "{disks}" },
+                            { "type": "text", "class": "cplan-val c-chests", "classIf": { "done": "$chestsDone", "empty": "$chestsEmpty" }, "text": "{chests}" },
+                            { "type": "text", "class": "cplan-val c-fruits", "classIf": { "done": "$fruitsDone", "empty": "$fruitsEmpty" }, "text": "{fruits}" }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "class": "collect-games",
+                    "visibleIf": "$collect.isGames",
+                    "children": [
+                      {
+                        "type": "list",
+                        "class": "mg-grid",
+                        "items": "$collect.games",
+                        "template": {
+                          "type": "column",
+                          "class": "mg-card",
+                          "children": [
+                            {
+                              "type": "row",
+                              "class": "mg-top",
+                              "children": [
+                                { "type": "text", "class": "mg-title", "text": "{title}" },
+                                { "type": "box", "class": "grow", "children": [] },
+                                {
+                                  "type": "text",
+                                  "class": "mg-rank",
+                                  "classIf": { "set": "$hasRank" },
+                                  "text": "{rank}"
+                                }
+                              ]
+                            },
+                            { "type": "text", "class": "mg-line", "text": "{line1}" },
+                            { "type": "text", "class": "mg-line2", "text": "{line2}" },
+                            { "type": "text", "class": "mg-loc", "visibleIf": "$showHint", "text": "{loc}" }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "row",
+                        "class": "mg-footer",
+                        "children": [
+                          {
+                            "type": "button",
+                            "class": "cswitch-btn grow",
+                            "onClick": [
+                              { "set": { "collectView": "home" } }
+                            ],
+                            "children": [
+                              { "type": "text", "class": "cswitch-t", "text": "SHOW COLLECTABLES" }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "chint-btn mg-loc-btn",
+                            "classIf": { "active": "$collect.mgHints" },
+                            "onClick": { "set": { "mgHints": "{collect.nextMgHints}" } },
+                            "children": [
+                              { "type": "text", "class": "chint-t", "text": "{collect.mgHintBtnText}" }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "class": "navbar",
+          "children": [
+            {
+              "type": "button",
+              "class": "nav-tab",
+              "classIf": { "active": "$nav.map" },
+              "onClick": [{ "navigate": "map" }],
+              "children": [
+                { "type": "text", "class": "nav-label", "text": "MAP" }
+              ]
+            },
+            {
+              "type": "button",
+              "class": "nav-tab",
+              "classIf": { "active": "$nav.items" },
+              "onClick": [{ "navigate": "items" }],
+              "children": [
+                { "type": "text", "class": "nav-label", "text": "ITEMS" }
+              ]
+            },
+            {
+              "type": "button",
+              "class": "nav-tab",
+              "classIf": { "active": "$nav.tasks" },
+              "onClick": [{ "navigate": "tasks" }],
+              "children": [
+                { "type": "text", "class": "nav-label", "text": "TASKS" }
+              ]
+            },
+            {
+              "type": "button",
+              "class": "nav-tab",
+              "classIf": { "active": "$nav.collect" },
+              "onClick": [{ "navigate": "collect" }],
+              "children": [
+                { "type": "text", "class": "nav-label", "text": "COLLECT" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
